@@ -837,8 +837,10 @@ function registrarSW() {
       w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) avisar(w); });
     });
   }).catch(() => {});
+  // Recargar solo cuando se activa una versión NUEVA (no la primera vez que se instala).
+  const habiaVersion = !!navigator.serviceWorker.controller;
   let recargando = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!recargando) { recargando = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion && !recargando) { recargando = true; location.reload(); } });
 }
 
 async function iniciar() {

@@ -1,6 +1,6 @@
 // Service worker: guarda la app en el dispositivo para que funcione sin conexión.
 // Al publicar una versión nueva, cambiar VERSION (y APP_VERSION en motor.js).
-const VERSION = 'relevamiento-1.0.0';
+const VERSION = 'relevamiento-1.0.1';
 const ARCHIVOS = ['./', './index.html', './app.js', './motor.js', './db.js', './estilos.css',
   './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 
