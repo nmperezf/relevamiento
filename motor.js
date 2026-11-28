@@ -1,7 +1,7 @@
 // Lógica de formularios: qué campos se piden, qué falta, alertas y armado del archivo de resultado.
 // No depende de la pantalla: se puede probar sola.
 
-export const APP_VERSION = '1.0.1';
+export const APP_VERSION = '1.0.2';
 export const SCHEMA_VERSION = 1;
 
 export const SALIDAS = { na: 'N/A', sd: 's/d', no_se_pudo: 'No se pudo' };

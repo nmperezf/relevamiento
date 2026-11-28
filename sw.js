@@ -1,11 +1,12 @@
 // Service worker: guarda la app en el dispositivo para que funcione sin conexión.
 // Al publicar una versión nueva, cambiar VERSION (y APP_VERSION en motor.js).
-const VERSION = 'relevamiento-1.0.1';
+const VERSION = 'relevamiento-1.0.2';
 const ARCHIVOS = ['./', './index.html', './app.js', './motor.js', './db.js', './estilos.css',
   './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)));
+  // cache: 'reload' = pedir al servidor, sin usar la caché HTTP del navegador (si no, se guardan archivos viejos).
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (e) => {
